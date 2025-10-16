@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pádel - Club Deportivo</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3498db">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Pádel Club">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicons y iconos -->
+    <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-table-tennis"></i>
+                    <h1>Pádel Club</h1>
+                    <p>Sistema de Gestión de Pádel</p>
+                </div>
+                
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Usuario:</label>
+                        <input type="text" id="username" name="username" required placeholder="Ingresa tu usuario">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña:</label>
+                        <input type="password" id="password" name="password" required placeholder="Ingresa tu contraseña">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </button>
+                </form>
+                
+                <div class="login-demo">
+                    <h4>Usuarios de Prueba:</h4>
+                    <div class="demo-users">
+                        <div class="demo-user">
+                            <strong>Administrador:</strong><br>
+                            Usuario: admin<br>
+                            Contraseña: admin123
+                        </div>
+                        <div class="demo-user">
+                            <strong>Jugador:</strong><br>
+                            Usuario: carlos<br>
+                            Contraseña: carlos123
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aplicación Principal (Oculta hasta login) -->
+    <div id="main-app" class="main-app hidden">
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-table-tennis"></i>
+                    <h1>Pádel Club</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active" data-section="home">
+                            <i class="fas fa-home"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#jugadores" class="nav-link" data-section="jugadores">
+                            <i class="fas fa-users"></i> Jugadores
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#parejas" class="nav-link" data-section="parejas">
+                            <i class="fas fa-user-friends"></i> Parejas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#partidos" class="nav-link" data-section="partidos">
+                            <i class="fas fa-calendar-alt"></i> Partidos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#resultados" class="nav-link" data-section="resultados">
+                            <i class="fas fa-trophy"></i> Resultados
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#info" class="nav-link" data-section="info">
+                            <i class="fas fa-info-circle"></i> Info Pádel
+                        </a>
+                    </li>
+                    <li class="nav-item nav-profile">
+                        <a href="#perfil" class="nav-link" data-section="perfil">
+                            <i class="fas fa-user"></i> Mi Perfil
+                        </a>
+                    </li>
+                </ul>
+                <div class="user-info">
+                    <span class="user-name" id="logged-user-name">Usuario</span>
+                    <span class="user-role" id="logged-user-role">Rol</span>
+                    <button class="btn-logout" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Sección Inicio -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h2>Bienvenido al Club de Pádel</h2>
+                    <p>Gestiona jugadores, parejas, partidos y resultados de manera fácil y eficiente.</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3 id="total-jugadores">0</h3>
+                            <p>Jugadores Registrados</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-user-friends"></i>
+                            <h3 id="total-parejas">0</h3>
+                            <p>Parejas Formadas</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3 id="total-partidos">0</h3>
+                            <p>Partidos Jugados</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-crown"></i>
+                            <h3 id="mejor-pareja">-</h3>
+                            <p>Mejor Pareja</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Jugadores -->
+        <section id="jugadores" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Gestión de Jugadores</h2>
+                    <button class="btn btn-primary admin-only" id="agregar-jugador-btn">
+                        <i class="fas fa-user-plus"></i> Agregar Jugador
+                    </button>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="buscar-jugador" placeholder="Buscar jugador...">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="jugadores-grid" id="jugadores-lista">
+                    <!-- Los jugadores se cargarán dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Parejas -->
+        <section id="parejas" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Duplas de Pádel</h2>
+                    <p class="section-subtitle">En pádel se juega en duplas (2 jugadores por equipo)</p>
+                    <button class="btn btn-primary admin-only" id="formar-pareja-btn">
+                        <i class="fas fa-plus"></i> Formar Dupla
+                    </button>
+                </div>
+                
+                <div class="parejas-grid" id="parejas-lista">
+                    <!-- Las duplas se cargarán dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Partidos -->
+        <section id="partidos" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Registro de Partidos</h2>
+                    <button class="btn btn-primary admin-only" id="nuevo-partido-btn">
+                        <i class="fas fa-plus"></i> Nuevo Partido
+                    </button>
+                </div>
+                
+                <div class="partidos-filtros">
+                    <select id="filtro-estado">
+                        <option value="todos">Todos los partidos</option>
+                        <option value="programado">Programados</option>
+                        <option value="jugado">Jugados</option>
+                    </select>
+                </div>
+
+                <div class="partidos-lista" id="partidos-lista">
+                    <!-- Los partidos se cargarán dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Resultados -->
+        <section id="resultados" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Tabla de Resultados</h2>
+                    <button class="btn btn-secondary" id="exportar-resultados">
+                        <i class="fas fa-download"></i> Exportar
+                    </button>
+                </div>
+                
+                <div class="tabla-resultados">
+                    <table id="tabla-resultados">
+                        <thead>
+                            <tr>
+                                <th>Posición</th>
+                                <th>Pareja</th>
+                                <th>Partidos Jugados</th>
+                                <th>Partidos Ganados</th>
+                                <th>Partidos Perdidos</th>
+                                <th>% Victoria</th>
+                                <th>Sets a Favor</th>
+                                <th>Sets en Contra</th>
+                                <th>Puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultados-tbody">
+                            <!-- Los resultados se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Perfil de Usuario -->
+        <section id="perfil" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Mi Perfil</h2>
+                </div>
+                
+                <div class="perfil-content">
+                    <div class="perfil-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-stats">
+                            <h3 id="perfil-nombre">Nombre del Usuario</h3>
+                            <p id="perfil-rol" class="user-role">Rol</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="perfil-partidos-ganados">0</h4>
+                                <p>Partidos Ganados</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="perfil-partidos-perdidos">0</h4>
+                                <p>Partidos Perdidos</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="perfil-winrate">0%</h4>
+                                <p>Porcentaje de Victoria</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="perfil-ultimo-partido">Nunca</h4>
+                                <p>Último Partido</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-matches">
+                        <h3>Partidos Recientes</h3>
+                        <div id="perfil-partidos-recientes" class="matches-list">
+                            <!-- Los partidos recientes se cargarán dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Información -->
+        <section id="info" class="section">
+            <div class="container">
+                <h2>Información sobre Pádel</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> ¿Qué es el Pádel?</h3>
+                        <p>El pádel es un deporte de raqueta que se juega en parejas. Se practica en una pista cerrada de 20x10 metros, rodeada de paredes de cristal y malla metálica.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-ruler"></i> Dimensiones de la Pista</h3>
+                        <ul>
+                            <li>Longitud: 20 metros</li>
+                            <li>Anchura: 10 metros</li>
+                            <li>Altura paredes laterales: 3 metros</li>
+                            <li>Altura paredes de fondo: 4 metros</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-gavel"></i> Reglas Básicas</h3>
+                        <ul>
+                            <li>Se juega al mejor de 3 sets</li>
+                            <li>Cada set se gana a 6 juegos</li>
+                            <li>En caso de empate 6-6, se juega tie-break</li>
+                            <li>La pelota puede rebotar en las paredes</li>
+                            <li>El saque se realiza por debajo</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-trophy"></i> Sistema de Puntuación</h3>
+                        <ul>
+                            <li>0, 15, 30, 40, juego</li>
+                            <li>En caso de empate a 40: deuce</li>
+                            <li>Ventaja para el jugador que gane el siguiente punto</li>
+                            <li>Se necesitan 2 puntos de ventaja para ganar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales -->
+    <!-- Modal Agregar Jugador -->
+    <div id="modal-jugador" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Agregar Nuevo Jugador</h3>
+            <form id="form-jugador">
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="apellido">Apellido:</label>
+                    <input type="text" id="apellido" name="apellido" required>
+                </div>
+                <div class="form-group">
+                    <label for="edad">Edad:</label>
+                    <input type="number" id="edad" name="edad" min="16" max="80" required>
+                </div>
+                <div class="form-group">
+                    <label for="nivel">Categoría:</label>
+                    <select id="nivel" name="nivel" required>
+                        <option value="">Seleccionar categoría</option>
+                        <option value="sexta">6ta Categoría</option>
+                        <option value="quinta">5ta Categoría</option>
+                        <option value="cuarta">4ta Categoría</option>
+                        <option value="tercera">3ra Categoría</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelar-jugador">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Jugador</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Formar Dupla -->
+    <div id="modal-pareja" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Formar Nueva Dupla</h3>
+            <p class="modal-subtitle">Selecciona 2 jugadores que formarán una dupla</p>
+            <form id="form-pareja">
+                <div class="form-group">
+                    <label for="jugador1">Primer Jugador de la Dupla:</label>
+                    <select id="jugador1" name="jugador1" required>
+                        <option value="">Seleccionar primer jugador</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jugador2">Segundo Jugador de la Dupla:</label>
+                    <select id="jugador2" name="jugador2" required>
+                        <option value="">Seleccionar segundo jugador</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="nombre-pareja">Nombre de la Dupla:</label>
+                    <input type="text" id="nombre-pareja" name="nombre-pareja" placeholder="Ej: Los Imbatibles, Dupla Ganadora">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelar-pareja">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Formar Dupla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Partido -->
+    <div id="modal-partido" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Registrar Nuevo Partido</h3>
+            <p class="modal-subtitle">Enfrentamiento: Dupla vs Dupla (2 vs 2)</p>
+            <form id="form-partido">
+                <div class="form-group">
+                    <label for="pareja1">Primera Dupla:</label>
+                    <select id="pareja1" name="pareja1" required>
+                        <option value="">Seleccionar primera dupla</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="pareja2">Segunda Dupla:</label>
+                    <select id="pareja2" name="pareja2" required>
+                        <option value="">Seleccionar segunda dupla</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
+                <div class="form-group">
+                    <label for="hora">Hora:</label>
+                    <input type="time" id="hora" name="hora" required>
+                </div>
+                <div class="form-group">
+                    <label for="pista">Pista:</label>
+                    <select id="pista" name="pista" required>
+                        <option value="">Seleccionar pista</option>
+                        <option value="1">Pista 1</option>
+                        <option value="2">Pista 2</option>
+                        <option value="3">Pista 3</option>
+                        <option value="4">Pista 4</option>
+                    </select>
+                </div>
+                <div class="resultado-section" id="resultado-section" style="display: none;">
+                    <h4>Resultado del Partido</h4>
+                    <div class="sets-container">
+                        <div class="set-score">
+                            <label>Set 1:</label>
+                            <input type="number" id="set1-p1" min="0" max="7" placeholder="P1"> -
+                            <input type="number" id="set1-p2" min="0" max="7" placeholder="P2">
+                        </div>
+                        <div class="set-score">
+                            <label>Set 2:</label>
+                            <input type="number" id="set2-p1" min="0" max="7" placeholder="P1"> -
+                            <input type="number" id="set2-p2" min="0" max="7" placeholder="P2">
+                        </div>
+                        <div class="set-score">
+                            <label>Set 3:</label>
+                            <input type="number" id="set3-p1" min="0" max="7" placeholder="P1"> -
+                            <input type="number" id="set3-p2" min="0" max="7" placeholder="P2">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="partido-jugado"> Partido ya jugado
+                        </label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelar-partido">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Partido</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Club de Pádel. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/security.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('SW registrado: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW error de registro: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
